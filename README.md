@@ -1,6 +1,6 @@
-# Invoice-App
+# Expense Splitter App
 
-A simple invoice generating application.
+An expense splitting application for groups, trips, and roommates. Includes balance and settlement workflows plus legacy invoice features during migration.
 
 ## Technology Stack:
 - TypeScript

@@ -15,15 +15,20 @@ import {InvoiceHtmlComponent} from '../invoice/invoice-html/invoice-html.compone
 import {LocationDueReportComponent} from '../report/location-due-report/location-due-report.component';
 import {InvoiceCreateComponent} from '../invoice/invoice-create/invoice-create.component';
 import {InvoiceSearchComponent} from '../invoice/invoice-search/invoice-search.component';
+import {ExpenseSplitterComponent} from '../home/expense-splitter/expense-splitter.component';
 const generalRoutes = [
   {
     path: '',
-    redirectTo: 'home',
+    redirectTo: 'expense-splitter',
     pathMatch: 'full'
   },
   {
     path: 'home',
     component: HomeBodyComponent
+  },
+  {
+    path: 'expense-splitter',
+    component: ExpenseSplitterComponent
   },
   {
     path: 'upload-file',
