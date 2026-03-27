@@ -1,0 +1,159 @@
+<div class="content-wrapper expense-splitter-wrapper">
+  <section class="content-header">
+    <div class="col-xs-12">
+      <h1>Expense Splitter</h1>
+      <ol class="breadcrumb">
+        <li><a [routerLink]="['/']"><i class="fa fa-dashboard"></i> Expense Splitter App</a></li>
+        <li class="active">Splitter</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="content">
+    <div class="row">
+      <div class="col-md-5">
+        <div class="box box-primary">
+          <div class="box-header with-border">
+            <h3 class="box-title">Participants</h3>
+          </div>
+          <div class="box-body">
+            <div class="input-group">
+              <input type="text" class="form-control" [(ngModel)]="participantInput" placeholder="Add participant name">
+              <span class="input-group-btn">
+                <button class="btn btn-primary" type="button" (click)="addParticipant()">Add</button>
+              </span>
+            </div>
+
+            <ul class="list-group participants-list" *ngIf="participants.length">
+              <li class="list-group-item" *ngFor="let participant of participants">
+                <span>{{ participant }}</span>
+                <button class="btn btn-xs btn-danger pull-right" type="button" (click)="removeParticipant(participant)">
+                  Remove
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="box box-success">
+          <div class="box-header with-border">
+            <h3 class="box-title">Add Expense</h3>
+          </div>
+          <div class="box-body">
+            <div class="form-group">
+              <label>Description</label>
+              <input class="form-control" type="text" [(ngModel)]="description" placeholder="Dinner, groceries, gas...">
+            </div>
+            <div class="form-group">
+              <label>Amount</label>
+              <input class="form-control" type="number" [(ngModel)]="amount" min="0" step="0.01" placeholder="0.00">
+            </div>
+            <div class="form-group">
+              <label>Paid by</label>
+              <select class="form-control" [(ngModel)]="paidBy">
+                <option *ngFor="let participant of participants" [ngValue]="participant">{{ participant }}</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Split between</label>
+              <div class="checkbox" *ngFor="let participant of participants">
+                <label>
+                  <input type="checkbox" [(ngModel)]="selectedParticipants[participant]"> {{ participant }}
+                </label>
+              </div>
+            </div>
+
+            <button class="btn btn-success" type="button" (click)="addExpense()">Add Expense</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-7">
+        <div class="box box-info">
+          <div class="box-header with-border">
+            <h3 class="box-title">Expenses (Total: {{ totalSpent | currency:'USD':true }})</h3>
+          </div>
+          <div class="box-body table-responsive no-padding">
+            <table class="table table-striped" *ngIf="expenses.length; else noExpenses">
+              <thead>
+              <tr>
+                <th>Description</th>
+                <th>Paid By</th>
+                <th>Participants</th>
+                <th>Amount</th>
+                <th></th>
+              </tr>
+              </thead>
+              <tbody>
+              <tr *ngFor="let expense of expenses; let i = index">
+                <td>{{ expense.description }}</td>
+                <td>{{ expense.paidBy }}</td>
+                <td>{{ expense.participants.join(', ') }}</td>
+                <td>{{ expense.amount | currency:'USD':true }}</td>
+                <td>
+                  <button class="btn btn-xs btn-danger" type="button" (click)="removeExpense(i)">Delete</button>
+                </td>
+              </tr>
+              </tbody>
+            </table>
+            <ng-template #noExpenses>
+              <p class="empty-state">No expenses yet. Add one to calculate balances.</p>
+            </ng-template>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="box box-warning">
+              <div class="box-header with-border">
+                <h3 class="box-title">Balances</h3>
+              </div>
+              <div class="box-body no-padding">
+                <table class="table">
+                  <thead>
+                  <tr>
+                    <th>Person</th>
+                    <th>Paid</th>
+                    <th>Owes</th>
+                    <th>Net</th>
+                  </tr>
+                  </thead>
+                  <tbody>
+                  <tr *ngFor="let balance of balances">
+                    <td>{{ balance.name }}</td>
+                    <td>{{ balance.paid | currency:'USD':true }}</td>
+                    <td>{{ balance.owed | currency:'USD':true }}</td>
+                    <td [ngClass]="{'positive': balance.net > 0, 'negative': balance.net < 0}">
+                      {{ balance.net | currency:'USD':true }}
+                    </td>
+                  </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="box box-default">
+              <div class="box-header with-border">
+                <h3 class="box-title">Suggested Settlements</h3>
+              </div>
+              <div class="box-body">
+                <ul class="list-group" *ngIf="settlements.length; else noSettlements">
+                  <li class="list-group-item" *ngFor="let settlement of settlements">
+                    <strong>{{ settlement.from }}</strong> pays <strong>{{ settlement.to }}</strong>
+                    <span class="badge">{{ settlement.amount | currency:'USD':true }}</span>
+                  </li>
+                </ul>
+                <ng-template #noSettlements>
+                  <p class="empty-state">Everyone is settled up.</p>
+                </ng-template>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

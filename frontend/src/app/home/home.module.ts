@@ -5,6 +5,7 @@ import {HomeRoutingModule} from "./home-routing.module";
 import {HomeBodyComponent} from './home-body/home-body.component';
 import {HomeChartComponent} from './home-charts/home-charts.component';
 import {PayDateChartComponent} from './pay-date-chart/pay-date-chart.component';
+import {ExpenseSplitterComponent} from './expense-splitter/expense-splitter.component';
 import {HomeService} from './home.service';
 import {InvoiceService} from '../invoice/invoice.service';
 import {GeneralService} from '../general/general.service';
@@ -20,6 +21,7 @@ import {GeneralService} from '../general/general.service';
     HomeBodyComponent,
     HomeChartComponent,
     PayDateChartComponent,
+    ExpenseSplitterComponent,
   ],
   exports: [
     HomeBodyComponent

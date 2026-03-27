@@ -1,0 +1,22 @@
+.expense-splitter-wrapper {
+  min-height: 600px;
+}
+
+.participants-list {
+  margin-top: 15px;
+}
+
+.empty-state {
+  margin: 15px;
+  color: #777;
+}
+
+.positive {
+  color: #00a65a;
+  font-weight: 600;
+}
+
+.negative {
+  color: #dd4b39;
+  font-weight: 600;
+}
